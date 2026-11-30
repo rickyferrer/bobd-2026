@@ -168,6 +168,7 @@ div div a{color:#B00E28}div div a:hover{color:#7A0A14}
 .adscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .adbox{width:970px;min-height:250px;margin:0 auto;background:rgba(255,255,255,.04)}
 .list .adwrap{margin:0;padding:24px 4px;border-bottom:1px solid rgba(201,173,107,.25)}
+.list .joker{aspect-ratio:auto;min-height:0;margin:22px 0;padding:26px 24px}.list .joker p{max-width:520px}.list .jform{max-width:460px}.list .joker-sub img{width:min(180px,40%)}
 .ads-off .adwrap{display:none}
 .card{position:relative;aspect-ratio:640/875;transition:transform .3s ease}
 .slot:hover .card{transform:translateY(-6px)}
@@ -652,6 +653,37 @@ Draw a card
 <button type="button" class="act" onClick="{{r.share}}">Share</button>
 </div>
 </article>
+</sc-if>
+<sc-if value="{{r.isNews}}" hint-placeholder-val="{{ false }}">
+<div class="joker joker-news">
+<span class="jk-idx">Wild card</span>
+<h3>The best of Dallas, every week.</h3>
+<p>Get our editors’ picks, openings, and things to do in your inbox.</p>
+<sc-if value="{{notJoined}}" hint-placeholder-val="{{ true }}">
+<form class="jform" onSubmit="{{join}}">
+<label class="sr" for="joker-email">Email address</label>
+<input id="joker-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" value="{{email}}" onChange="{{onEmail}}">
+<input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" onChange="{{onHp}}">
+<sc-if value="{{hasJoinErr}}" hint-placeholder-val="{{ false }}">
+<p class="jerr" role="alert">{{joinErr}}</p>
+</sc-if>
+<button type="submit" class="btn btn-cream">{{joinLabel}}</button>
+<a class="jlink" href="https://www.dmagazine.com/site/newsletters/">See all D Magazine newsletters</a>
+</form>
+</sc-if>
+<sc-if value="{{joined}}" hint-placeholder-val="{{ false }}">
+<p style="margin-top: auto; font-size: 18px; font-weight: 600">You’re in. Watch your inbox.</p>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{r.isSub}}" hint-placeholder-val="{{ false }}">
+<div class="joker joker-sub">
+<span class="jk-idx">Wild card</span>
+<img src="/assets/img/6e77a54d.jpg" alt="The December 2026 cover of D Magazine">
+<h3>Hold the whole deck.</h3>
+<p>Every winner and the full photo portfolio, in the December issue.</p>
+<a class="btn btn-gold" href="https://www.dmagazine.com/site/subscribe/">Subscribe</a>
+</div>
 </sc-if>
 <sc-if value="{{r.isAd}}" hint-placeholder-val="{{ false }}">
 <aside class="adwrap" aria-label="Advertisement">
@@ -1238,7 +1270,7 @@ function mapUrl(it) {
 }
 
 class Component extends DCLogic {
-  state = { phone: isPhone(), items: [], order: [], loaded: false, error: false, suit: 'all', view: 'cards', q: '', flipped: {}, backs: {}, toast: false, shuffling: false, detail: null, dealFlip: false, email: '', joined: false, joining: false, joinErr: '', promo: false, promoCal: false, srch: false };
+  state = { phone: isPhone(), items: [], order: [], loaded: false, error: false, suit: 'all', view: isPhone() ? 'list' : 'cards', q: '', flipped: {}, backs: {}, toast: false, shuffling: false, detail: null, dealFlip: false, email: '', joined: false, joining: false, joinErr: '', promo: false, promoCal: false, srch: false };
 
   componentDidMount() {
     var self = this;
@@ -1512,10 +1544,13 @@ class Component extends DCLogic {
     var items = st.items;
     var list = this.filtered();
     var cards = list.map(function (it, i) { return self.cardVals(it, i); });
+    var browsing = !st.q.trim();
     var rows = st.view === 'list' ? cards : [];
     if (st.view === 'list') cards = [];
-    rows = withAds(rows, AD_EVERY, function (c) { return c.isWinner ? 1 : 0; });
-    var browsing = !st.q.trim();
+    // the list view carries the same two Wild Cards (newsletter signup, December issue) at the same positions, so phones (list by default) still get them
+    if (browsing && rows.length > 7) rows.splice(7, 0, { isWinner: false, isNews: true, isSub: false, isAd: false });
+    if (browsing && rows.length > 17) rows.splice(17, 0, { isWinner: false, isNews: false, isSub: true, isAd: false });
+    rows = withAds(rows, AD_EVERY, function (c) { return (c.isWinner || c.isNews || c.isSub) ? 1 : 0; });
     if (browsing && cards.length > 7) cards.splice(7, 0, { isWinner: false, isNews: true, isSub: false, isAd: false, slotCls: 'slot slot-wild' });
     if (browsing && cards.length > 17) cards.splice(17, 0, { isWinner: false, isNews: false, isSub: true, isAd: false, slotCls: 'slot slot-wild' });
     var wildW = isPhone() ? 2 : 1; // a Wild Card spans both columns on phones

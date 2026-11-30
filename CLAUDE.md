@@ -58,7 +58,7 @@ Ricky Ferrer is VP Digital Product at D Magazine. He is building the interactive
 
 **Title case:** `it.n` stays ALL CAPS in the data because `REVIEWS[it.n]`, `STORIES[it.n]` and search key on it. The display name is `it.dn` (also `it.nt`), built in `prep()` by `NAME_FIX[it.n] || niceName(it.n)`. Edit the `KEEP` (acronyms), `SMALL` (small words) and `NAME_FIX` (exceptions) tables when a name looks wrong. Unconfirmed: "Harky.Diml", and whether DAQ, CNTRD, CLO9UD and OK2BX should stay as styled.
 
-**Wild Cards:** inserted into the card list at positions 7 and 17 when browsing (not while searching). The first is the newsletter signup joker; the second promotes the December issue cover.
+**Wild Cards:** inserted into the card list at positions 7 and 17 when browsing (not while searching). The first is the newsletter signup joker; the second promotes the December issue cover. **The list view carries the same two Wild Cards** at the same positions (after the 7th and 16th winner, browsing only), as full-width blocks (`.list .joker`), because **phones now start in List view** (Ricky, Nov 30: `view: isPhone() ? 'list' : 'cards'` in the initial state, decided once at load; the Cards/List toggle still works, desktop and tablets still start on Cards). Without them mobile visitors would never see the newsletter signup. Ads still come to 5 in either view.
 
 **Ads (Google Ad Manager):**
 - Network `23367196308`, unit `/23367196308/MissEllie_horizontal`, size 970x250 only. Constants `AD_UNIT` and `AD_EVERY = 36` sit just above `var PARTY` in the script.
