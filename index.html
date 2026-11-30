@@ -863,7 +863,7 @@ function niceName(n) {
 function slugify(n) {
   return n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
-var NAME_FIX = { "L'EPOQUE PARFUMS": "L'Epoque Parfums", "BELL'INVITO": "Bell'Invito", 'AM/FM': 'AM/FM', 'BOOGIES, DISCO(NNECTED)': 'Boogies, Disco(nnected)', 'THE STANDARD MCKINNEY': 'The Standard McKinney' };
+var NAME_FIX = { "L'EPOQUE PARFUMS": "L'Epoque Parfums", "BELL'INVITO": "Bell'Invito", 'AM/FM': 'AM/FM', 'BOOGIES, DISCO(NNECTED)': 'Boogies, Disco(nnected)', 'THE STANDARD MCKINNEY': 'The Standard McKinney', 'CULTUREMAP CITY RINK': 'CultureMap City Rink' };
 function prep(items) {
   var seen = {};
   items.forEach(function (it) {

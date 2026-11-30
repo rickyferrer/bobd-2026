@@ -39,7 +39,7 @@ export function niceName(n) {
 export function slugify(n) {
   return n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
-const NAME_FIX = { "L'EPOQUE PARFUMS": "L'Epoque Parfums", "BELL'INVITO": "Bell'Invito", 'AM/FM': 'AM/FM', 'BOOGIES, DISCO(NNECTED)': 'Boogies, Disco(nnected)', 'THE STANDARD MCKINNEY': 'The Standard McKinney' };
+const NAME_FIX = { "L'EPOQUE PARFUMS": "L'Epoque Parfums", "BELL'INVITO": "Bell'Invito", 'AM/FM': 'AM/FM', 'BOOGIES, DISCO(NNECTED)': 'Boogies, Disco(nnected)', 'THE STANDARD MCKINNEY': 'The Standard McKinney', 'CULTUREMAP CITY RINK': 'CultureMap City Rink' };
 
 /* ------------------------------------------------------------------ state */
 const S = {
