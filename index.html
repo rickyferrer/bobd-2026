@@ -176,6 +176,9 @@ div div a{color:#B00E28}div div a:hover{color:#7A0A14}
 .card.is-flipped .inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:14px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 16px 32px rgba(0,0,0,.38),0 2px 4px rgba(0,0,0,.25)}
 .front{container-type:size;display:block;width:100%;height:100%;margin:0;padding:0;border:0;text-align:left;font:inherit;color:inherit;background:#FBF8F1;cursor:pointer}
+.flip-hint{position:absolute;top:6.5cqw;right:6cqw;z-index:4;display:flex;align-items:center;gap:1.6cqw;padding:2.2cqw 3.6cqw 2.2cqw 3cqw;border-radius:99px;background:rgba(20,26,48,.86);color:#FBF8F1;font:700 3.5cqw/1 'Futura Std',Futura,'Century Gothic',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:0;transform:translateY(-1.5cqw);transition:opacity .2s ease,transform .2s ease;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.flip-hint svg{width:4.6cqw;height:4.6cqw;flex:none}
+@media (hover:hover) and (pointer:fine){.card:not(.is-flipped):hover .flip-hint,.card:not(.is-flipped) .front:focus-visible .flip-hint{opacity:1;transform:none}.card:not(.is-flipped):hover .inner{transform:rotateY(-9deg)}}
 .frame{position:absolute;inset:10px;border:1px solid rgba(181,150,82,.75);border-radius:8px;pointer-events:none}
 .frame::after{content:"";position:absolute;inset:3px;border:1px solid rgba(181,150,82,.35);border-radius:6px}
 .idx{position:absolute;display:flex;flex-direction:column;align-items:center;gap:5.4cqw;z-index:2}
@@ -390,7 +393,7 @@ div div a{color:#B00E28}div div a:hover{color:#7A0A14}
 .det h3{font-size:26px}.det .full{font-size:16px}
 .big{max-width:220px}
 }
-@media (prefers-reduced-motion:reduce){.inner,.card,.fan-card,.deckback,.face{transition:none !important}.grid.is-shuffling .card,.deal-a,.deal-b{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.inner,.card,.fan-card,.deckback,.face,.flip-hint{transition:none !important}.grid.is-shuffling .card,.deal-a,.deal-b{animation:none !important}.card:hover .inner{transform:none !important}.card.is-flipped:hover .inner{transform:rotateY(180deg) !important}}
 </style>
 </helmet>
 <div style="min-height: 100vh; background-color: #141A30">
@@ -561,6 +564,7 @@ Draw a card
 <sc-if value="{{c.isPlain}}" hint-placeholder-val="{{ true }}"><img class="wm" data-bd-s="{{c.pip}}" alt=""></sc-if>
 <span class="txt"><span class="lab">{{c.cat}}</span><span class="nm">{{c.name}}</span></span>
 </sc-if>
+<span class="flip-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.6L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.6L20 15.5"/><path d="M20 20v-4.5h-4.5"/></svg>Flip</span>
 <span class="deckback" aria-hidden="true" style="{{c.deckStyle}}"></span>
 </button>
 <div class="face back" aria-hidden="{{c.backHidden}}">
