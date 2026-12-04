@@ -8,12 +8,12 @@
  *
  * It reuses buildLd() from index.html (between the bobd:ld markers), so the static copy cannot drift from the
  * runtime one. The snippet is wrapped in <div id="bobd-seo">; when the deck's script does run, it removes that
- * element, so you never end up with two copies of the Event.
+ * element, so you never end up with two copies of the schema.
  *
  * Usage:  node scripts/make-seo-snippet.js [page-url] [out-file]
  *   page-url  the public URL of the page the snippet will sit on (default: the WordPress post)
  *   out-file  default seo/bobd-2026-seo-snippet.html
- * Re-run after editing winners.json, PARTY, PUBLISHED or buildLd.
+ * Re-run after editing winners.json, PUBLISHED or buildLd.
  */
 const fs = require('fs');
 const path = require('path');
@@ -29,14 +29,11 @@ const between = (from, to) => {
   if (a < 0 || b < 0) throw new Error('could not find "' + from + '" ... "' + to + '" in index.html');
   return html.slice(a, b);
 };
-const partyLine = /var PARTY = [\s\S]*?\}\] \};/.exec(html);
-if (!partyLine) throw new Error('could not find PARTY in index.html');
 
 const ctx = { appUrl: (x) => x };
 vm.createContext(ctx);
 vm.runInContext(
   between('var SMALL = ', 'function goDeck()') + '\n' + // name helpers, prep(), STORIES, REVIEWS
-  partyLine[0] + '\n' +
   between('/* bobd:ld:start', '/* bobd:ld:end */') + '\nthis.prep=prep;this.buildLd=buildLd;',
   ctx
 );

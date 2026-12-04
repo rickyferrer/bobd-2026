@@ -63,10 +63,6 @@ div div a{color:#B00E28}div div a:hover{color:#7A0A14}
 .fan-2{transform:translateX(-50%) rotate(7.5deg)}.fan-2:hover{transform:translateX(-50%) rotate(7.5deg) translateY(-22px)}
 .fan-3{transform:translateX(-50%) rotate(22deg)}.fan-3:hover{transform:translateX(-50%) rotate(22deg) translateY(-22px)}
 .fan-hint{position:absolute;left:0;right:0;bottom:-6px;margin:1em 0;text-align:center;color:#C9AD6B;font:500 13px/1.3 'Futura Std',Futura,'Century Gothic',system-ui,sans-serif;letter-spacing:.08em}
-.tix{background:linear-gradient(100deg,#6E0912 0%,#A40D22 45%,#D3263A 100%);color:#fff}
-.tix-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:26px 32px}
-.tix h2{margin:6px 0 4px;font:700 clamp(44px,4.4vw,60px)/.9 'Tungsten Comp','Arial Narrow',sans-serif;letter-spacing:.02em;text-transform:uppercase;font-synthesis:none}
-.tix p{margin:0;font-size:16px;color:#FDE7E8}
 .intro{background:#F7F1E5}
 .intro-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;padding:72px 32px}
 .intro h2,.rules h2{margin:12px 0 18px;font:400 clamp(30px,3.4vw,44px)/1.06 'blackest-text','blackest','Ultra',Georgia,serif;color:#17171A;text-wrap:balance}
@@ -115,35 +111,6 @@ div div a{color:#B00E28}div div a:hover{color:#7A0A14}
 .acts-m,.srch-btn{display:none}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:200;background:#141A30;color:#F1E9D8;border:1px solid #C9AD6B;padding:12px 18px;border-radius:2px;font:600 13px/1 'Futura Std',Futura,'Century Gothic',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .pub{margin:20px 0 0;color:#B9AE97;font-size:13px;letter-spacing:.04em}
-/* ticket overlay */
-.promo{position:fixed;inset:0;top:var(--bd-top,0px);z-index:150;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,10,20,.78);overflow-y:auto}
-.ticket-wrap{width:100%;max-width:800px;margin:auto;filter:drop-shadow(0 30px 36px rgba(0,0,0,.55))}
-.ticket{--r:14px;--sw:168px;--sh:68px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--sw);width:100%;color:#fff;background:linear-gradient(100deg,#6E0912 0%,#A40D22 45%,#D3263A 100%);-webkit-mask:radial-gradient(circle at 0 0,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 100% 0,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 0 100%,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 100% 100%,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at calc(100% - var(--sw)) 0,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at calc(100% - var(--sw)) 100%,#0000 calc(var(--r) - .6px),#000 var(--r));-webkit-mask-composite:source-in;mask:radial-gradient(circle at 0 0,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 100% 0,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 0 100%,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 100% 100%,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at calc(100% - var(--sw)) 0,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at calc(100% - var(--sw)) 100%,#0000 calc(var(--r) - .6px),#000 var(--r));mask-composite:intersect}
-.ticket::before{content:"";position:absolute;inset:16px;border:1px solid rgba(233,207,142,.5);border-radius:4px;pointer-events:none}
-.tk-main{padding:56px 44px 46px 56px;display:flex;flex-direction:column;align-items:flex-start}
-.promo h2{margin:12px 0 14px;font:700 72px/.9 'Tungsten Comp','Arial Narrow',sans-serif;font-synthesis:none;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance;color:#fff}
-.tk-when{margin:0;font:700 15px/1.3 'Futura Std',Futura,'Century Gothic',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F4E6C2}
-.tk-sub{margin:10px 0 0;font-size:17px;line-height:1.5;color:#FDE7E8;max-width:380px}
-.tk-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:28px}
-.btn.tk-calbtn{background:transparent;color:#fff;border:1px solid rgba(244,230,194,.75)}
-.btn.tk-calbtn:hover{background:rgba(255,255,255,.14);color:#fff;border-color:#fff}
-.tk-calopts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.tk-opt{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:2px;border:1px solid rgba(244,230,194,.55);background:rgba(20,26,48,.28);color:#fff;font:600 12px/1 'Futura Std',Futura,'Century Gothic',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer}
-.tk-opt:hover{background:rgba(20,26,48,.55);color:#fff;border-color:#fff}
-.tk-no{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 -12px -6px;padding:0 6px;background:none;border:0;border-radius:2px;color:#F4E6C2;font:600 14px/1 'Futura Std',Futura,'Century Gothic',system-ui,sans-serif;letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.tk-no:hover{color:#fff}
-.tk-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 16px;background:rgba(20,26,48,.30);border-left:2px dashed rgba(233,207,142,.6);text-align:center}
-.tk-stub small{font:700 11px/1 'Futura Std',Futura,'Century Gothic',system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#E9CF8E}
-.tk-stub .tk-pips{display:grid;grid-template-columns:repeat(2,30px);gap:10px}
-.tk-stub .tk-pips img{width:30px;height:30px;object-fit:contain;display:block}
-.tk-stub b{font:700 46px/.9 'Tungsten Comp','Arial Narrow',sans-serif;letter-spacing:.04em;color:#F4E6C2}
-.ticket .x{position:absolute;top:22px;right:22px;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(20,26,48,.25);color:#fff;cursor:pointer}
-.ticket .x:hover{background:rgba(20,26,48,.55);border-color:#fff}
-.ticket :focus-visible{outline:3px solid #E9CF8E;outline-offset:3px}
-@keyframes pfade{from{opacity:0}to{opacity:1}}
-@keyframes prise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:no-preference){.promo{animation:pfade .25s ease-out}.ticket-wrap{animation:prise .5s cubic-bezier(.2,.7,.2,1)}}
-@media (max-width:640px){.ticket{--r:12px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto var(--sh);-webkit-mask:radial-gradient(circle at 0 0,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 100% 0,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 0 100%,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 100% 100%,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 0 calc(100% - var(--sh)),#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 100% calc(100% - var(--sh)),#0000 calc(var(--r) - .6px),#000 var(--r));-webkit-mask-composite:source-in;mask:radial-gradient(circle at 0 0,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 100% 0,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 0 100%,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 100% 100%,#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 0 calc(100% - var(--sh)),#0000 calc(var(--r) - .6px),#000 var(--r)),radial-gradient(circle at 100% calc(100% - var(--sh)),#0000 calc(var(--r) - .6px),#000 var(--r));mask-composite:intersect}.ticket::before{inset:12px}.tk-main{padding:60px 28px 30px}.promo h2{font:700 54px/.9 'Tungsten Comp','Arial Narrow',sans-serif;font-synthesis:none;letter-spacing:.02em}.tk-sub{font-size:16px}.tk-ctas{margin-top:22px}.ticket .x{top:16px;right:16px}.tk-stub{flex-direction:row;justify-content:center;gap:18px;padding:0 16px;border-left:0;border-top:2px dashed rgba(233,207,142,.6)}.tk-stub .tk-pips{grid-template-columns:repeat(4,24px);gap:8px}.tk-stub .tk-pips img{width:24px;height:24px}.tk-stub b{font-size:34px}}
 
 /* card titles: Tungsten Condensed Medium, no tracking, title case (modal keeps Blackest) */
 .face.back{container-type:size}
@@ -318,7 +285,7 @@ div div a{color:#B00E28}div div a:hover{color:#7A0A14}
 .print{margin:0;font-size:13px;color:#6A645C;border-top:1px solid #E2D6BC;padding-top:14px}
 .det-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
 .det-ctas .mini{color:#17171A;border-color:#17171A}.det-ctas .mini.solid{color:#fff;background:#C8102E;border-color:#C8102E}.det-ctas .mini.solid:hover{background:#A00C24;color:#fff}.det-ctas .mini:hover{background:#EFE6D3}
-.tix h2,.intro h2,.rules h2,.idx b,.nm,.dmark,.joker h3,.dlogo,.det h3{font-weight:700;font-synthesis:style}
+.intro h2,.rules h2,.idx b,.nm,.dmark,.joker h3,.dlogo,.det h3{font-weight:700;font-synthesis:style}
 .h1 .a,.h1 .b{font-size:clamp(96px,12.8vw,208px);letter-spacing:.01em}
 .yr b{font-size:30px}.step-n{font-size:30px}.step h3{font-size:27px;letter-spacing:.04em}
 .deck-head h2{font-size:clamp(64px,7vw,104px)}
@@ -340,8 +307,7 @@ div div a{color:#B00E28}div div a:hover{color:#7A0A14}
 .fan-2,.fan-2:hover{transform:translateX(-50%) rotate(7.5deg)}
 .fan-3,.fan-3:hover{transform:translateX(-50%) rotate(22deg)}
 .top-in{min-height:60px}.brand .wordmark{display:none}
-.tix h2{font-size:40px}
-.intro-grid.wrap{padding:48px 16px;gap:32px}.tix-in.wrap{padding:26px 16px}.intro p{font-size:17px}
+.intro-grid.wrap{padding:48px 16px;gap:32px}.intro p{font-size:17px}
 .table{padding:44px 0 64px}
 .deck-head{margin-bottom:14px}
 .acts-m{display:flex;align-items:center;gap:8px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}
@@ -421,18 +387,6 @@ div div a{color:#B00E28}div div a:hover{color:#7A0A14}
 </div>
 </section>
 
-<sc-if value="{{showTickets}}" hint-placeholder-val="{{ true }}">
-<section class="tix" aria-label="Best of Big D Party tickets">
-<div class="wrap tix-in">
-<div>
-<p class="eyebrow" style="margin: 0; color: #FFD9DC; font-size: 14px">Tickets on sale now</p>
-<h2 style="font-size: 80px">The Best of Big D Party</h2>
-<p>Celebrate this year’s winners in person. December 3, 2026 · Astoria Event Venue</p>
-</div>
-<a class="btn btn-cream" href="https://www.dmagazine.com/awards_and_events/best-of-big-d-2026_event/">Get tickets</a>
-</div>
-</section>
-</sc-if>
 
 <section class="intro" aria-labelledby="intro-title">
 <div class="wrap intro-grid">
@@ -798,45 +752,12 @@ Draw a card
 </div>
 </sc-if>
 
-<sc-if value="{{promoOn}}" hint-placeholder-val="{{ false }}">
-<div class="promo" role="dialog" aria-modal="true" aria-labelledby="promo-title" onClick="{{promoBackdrop}}">
-<div class="ticket-wrap">
-<div class="ticket">
-<button type="button" class="x" onClick="{{closePromo}}" aria-label="Close">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-</button>
-<div class="tk-main">
-<p class="eyebrow" style="margin: 0; color: #FFD9DC">Tickets on sale now</p>
-<h2 id="promo-title">The Best of Big D Party</h2>
-<p class="tk-when">December 3, 2026 · Astoria Event Venue</p>
-<p class="tk-sub">Celebrate this year’s winners in person.</p>
-<div class="tk-ctas">
-<a id="promo-cta" class="btn btn-cream" href="https://www.dmagazine.com/awards_and_events/best-of-big-d-2026_event/" onClick="{{promoClick}}">Get tickets</a>
-<button type="button" class="btn tk-calbtn" onClick="{{toggleCal}}" aria-expanded="{{promoCalExp}}" aria-controls="promo-cal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"></rect><path d="M3 9.5h18M8 2.5v4M16 2.5v4"></path></svg>Add to calendar</button>
-</div>
-<sc-if value="{{promoCal}}" hint-placeholder-val="{{ false }}">
-<div id="promo-cal" class="tk-calopts">
-<a class="tk-opt" data-bd-l="{{calGoogle}}" target="_blank" rel="noopener" onClick="{{calTrack}}">Google Calendar</a>
-<button type="button" class="tk-opt" onClick="{{calIcs}}">Apple / Outlook (.ics)</button>
-</div>
-</sc-if>
-<button type="button" class="tk-no" onClick="{{closePromo}}">No thanks</button>
-</div>
-<div class="tk-stub" aria-hidden="true">
-<small>Admit one</small>
-<div class="tk-pips"><img src="/assets/pips/226034a1.svg" alt=""><img src="/assets/pips/a0e81c42.svg" alt=""><img src="/assets/pips/b8750308.svg" alt=""><img src="/assets/pips/c82dd8b0.svg" alt=""></div>
-<b>12.03</b>
-</div>
-</div>
-</div>
-</div>
-</sc-if>
 
 <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">Link copied</div></sc-if>
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"showTickets":{"editor":"boolean","default":true,"section":"Launch"},"showPromo":{"editor":"boolean","default":true,"section":"Launch"},"table":{"editor":"enum","options":["navy","green","oxblood"],"default":"navy","section":"Look"},"$preview":{"width":1440,"height":6200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"table":{"editor":"enum","options":["navy","green","oxblood"],"default":"navy","section":"Look"},"$preview":{"width":1440,"height":6200}}'>
 /* Where the app is served from. Standalone this is the page's own origin; when the page is injected into another site (WordPress),
    the host rewrites <script src="./support.js"> to the app origin, so we derive the base from that tag (or, if the host inlines
    support.js instead, from an /assets/ URL it rewrote inside the template).
@@ -1053,19 +974,6 @@ function withAds(list, perAd, weight) {
   return out;
 }
 
-var PARTY = { title: 'The Best of Big D Party', where: 'Astoria Event Venue', whereFull: 'Astoria Event Venue, 3216 Royalty Row, Irving, TX 75062', address: { streetAddress: '3216 Royalty Row', addressLocality: 'Irving', addressRegion: 'TX', postalCode: '75062', addressCountry: 'US' }, startUtc: '20261204T000000Z', endUtc: '20261204T040000Z', startISO: '2026-12-03T18:00:00-06:00', endISO: '2026-12-03T22:00:00-06:00', url: 'https://www.dmagazine.com/awards_and_events/best-of-big-d-2026_event/', desc: 'Celebrate this year’s Best of Big D winners in person. 21+ only. VIP ($150) is 6–7 p.m. with early entry and first access to food, drinks and priority bar service; General Admission ($95) is 7–10 p.m. and includes a one-year subscription to D Magazine. Tickets and details: ', tiers: [{ name: 'VIP', price: '150', desc: '6–7 p.m. VIP tickets include everything in General Admission plus early entry, first access to all food and drinks, priority bar service throughout the night, and access to exclusive VIP activations and experiences.' }, { name: 'General Admission', price: '95', desc: '7–10 p.m. General Admission gives you a taste of the full deck, from food and drinks to shopping, entertainment and immersive experiences, plus a one-year subscription to D Magazine.' }] };
-/* PARTY.address is a schema.org PostalAddress (Google needs it for an event listing); PARTY.whereFull is the one-line version used in the calendar link and .ics. */
-function googleCalUrl() {
-  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(PARTY.title) + '&dates=' + PARTY.startUtc + '/' + PARTY.endUtc + '&details=' + encodeURIComponent(PARTY.desc + PARTY.url) + '&location=' + encodeURIComponent(PARTY.whereFull);
-}
-function buildIcs() {
-  var esc = function (t) { return String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); };
-  var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//D Magazine//Best of Big D 2026//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
-    'UID:bobd-party-2026@dmagazine.com', 'DTSTAMP:' + stamp, 'DTSTART:' + PARTY.startUtc, 'DTEND:' + PARTY.endUtc,
-    'SUMMARY:' + esc(PARTY.title), 'LOCATION:' + esc(PARTY.whereFull), 'DESCRIPTION:' + esc(PARTY.desc + PARTY.url), 'URL:' + PARTY.url,
-    'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-}
 function fitNames() {
   try {
     var sets = [['.card .txt .nm', 5], ['.card .plate .nm', 3], ['.card .back h3.nm', 3]];
@@ -1215,19 +1123,9 @@ function buildLd(items, base) {
     name: 'The Best of Big D 2026: all ' + items.length + ' winners',
     description: 'D Magazine’s Best of Big D 2026: ' + items.length + ' winners across Culture, Food & Dining, Shopping & Services, and Drinks & Nightlife, dealt as an interactive deck of cards.',
     inLanguage: 'en-US', datePublished: PUBLISHED,
-    publisher: { '@id': DMAG['@id'] }, mainEntity: { '@id': winners['@id'] }, about: { '@id': base + '#party' }
+    publisher: { '@id': DMAG['@id'] }, mainEntity: { '@id': winners['@id'] }
   };
-  var place = { '@type': 'Place', name: PARTY.where };
-  if (PARTY.address) { place.address = { '@type': 'PostalAddress' }; for (var k in PARTY.address) place.address[k] = PARTY.address[k]; }
-  var party = {
-    '@type': 'Event', '@id': base + '#party', name: PARTY.title, url: PARTY.url,
-    description: PARTY.desc.replace(/\s*Tickets and details:\s*$/, ''),
-    startDate: PARTY.startISO, endDate: PARTY.endISO,
-    eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    typicalAgeRange: '21-', location: place, organizer: { '@id': DMAG['@id'] },
-    offers: PARTY.tiers.map(function (t) { return { '@type': 'Offer', name: t.name, description: t.desc, price: t.price, priceCurrency: 'USD', url: PARTY.url, availability: 'https://schema.org/InStock' }; })
-  };
-  return { '@context': 'https://schema.org', '@graph': [DMAG, page, winners, party] };
+  return { '@context': 'https://schema.org', '@graph': [DMAG, page, winners] };
 }
 /* bobd:ld:end */
 function injectLd(items) {
@@ -1274,13 +1172,12 @@ function mapUrl(it) {
 }
 
 class Component extends DCLogic {
-  state = { phone: isPhone(), items: [], order: [], loaded: false, error: false, suit: 'all', view: isPhone() ? 'list' : 'cards', q: '', flipped: {}, backs: {}, toast: false, shuffling: false, detail: null, dealFlip: false, email: '', joined: false, joining: false, joinErr: '', promo: false, promoCal: false, srch: false };
+  state = { phone: isPhone(), items: [], order: [], loaded: false, error: false, suit: 'all', view: isPhone() ? 'list' : 'cards', q: '', flipped: {}, backs: {}, toast: false, shuffling: false, detail: null, dealFlip: false, email: '', joined: false, joining: false, joinErr: '', srch: false };
 
   componentDidMount() {
     var self = this;
     watchUrls();
     watchStickyOffset();
-    this.armPromo();
     fetch(DATA_URL).then(function (r) { return r.json(); }).then(function (items) {
       prep(items);
       self.setState({ items: items, order: items.map(function (i) { return i.id; }), loaded: true });
@@ -1288,82 +1185,6 @@ class Component extends DCLogic {
       self.openFromHash(items);
       self.watchFit();
     }).catch(function () { self.setState({ error: true, loaded: true }); });
-  }
-
-  armPromo() {
-    var self = this;
-    if (this._pa) return;
-    this._pa = true;
-    try { if (sessionStorage.getItem('bobd-promo') === '1') return; } catch (e) { if (this._pseen) return; }
-    var fire = function () { self.showPromo(); };
-    this._pt = setTimeout(fire, 10000);
-    try {
-      if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        this._pm = function (e) { if (e.clientY <= 0) fire(); };
-        document.documentElement.addEventListener('mouseleave', this._pm);
-      }
-    } catch (e) {}
-  }
-  disarmPromo() {
-    clearTimeout(this._pt);
-    try { if (this._pm) document.documentElement.removeEventListener('mouseleave', this._pm); } catch (e) {}
-    this._pm = null;
-  }
-  showPromo() {
-    var p = this.props || {};
-    if (this.state.promo) return;
-    if (p.showTickets === false || p.showPromo === false) { this.disarmPromo(); return; }
-    if (this.state.detail) { this._pend = true; return; }
-    this.disarmPromo();
-    this._pseen = true;
-    try { sessionStorage.setItem('bobd-promo', '1'); } catch (e) {}
-    try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'bobd_promo_view' }); } catch (e) {}
-    var self = this;
-    try { this._pf = document.activeElement; } catch (e) {}
-    this.setState({ promo: true });
-    try {
-      this._pk = function (e) {
-        if (e.key === 'Escape') { if (self.state.promoCal) { self.setState({ promoCal: false }); } else { self.closePromo(); } return; }
-        if (e.key !== 'Tab') return;
-        var box = document.querySelector('.ticket'); if (!box) return;
-        var f = box.querySelectorAll('a[href],button:not([disabled])'); if (!f.length) return;
-        var first = f[0], last = f[f.length - 1], a = document.activeElement;
-        if (e.shiftKey && (a === first || !box.contains(a))) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && (a === last || !box.contains(a))) { e.preventDefault(); first.focus(); }
-      };
-      document.addEventListener('keydown', this._pk);
-      this._po = document.body.style.overflow; document.body.style.overflow = 'hidden';
-      setTimeout(function () { var c = document.getElementById('promo-cta'); if (c) c.focus(); }, 60);
-    } catch (e) {}
-  }
-  closePromo = () => {
-    try { document.removeEventListener('keydown', this._pk); document.body.style.overflow = this._po || ''; } catch (e) {}
-    this.setState({ promo: false, promoCal: false });
-    try { if (this._pf && this._pf.focus) this._pf.focus(); } catch (e) {}
-  };
-  toggleCal = () => {
-    try { window.dataLayer = window.dataLayer || []; if (!this.state.promoCal) window.dataLayer.push({ event: 'bobd_promo_calendar_open' }); } catch (e) {}
-    this.setState({ promoCal: !this.state.promoCal });
-  };
-  calTrack = () => { try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'bobd_promo_calendar_google' }); } catch (e) {} };
-  calIcs = () => {
-    try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'bobd_promo_calendar_ics' }); } catch (e) {}
-    var ics = buildIcs();
-    try {
-      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = 'best-of-big-d-party.ics';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(function () { try { URL.revokeObjectURL(a.href); } catch (e) {} }, 4000);
-    } catch (e) {
-      try { window.location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics); } catch (e2) {}
-    }
-  };
-  promoBackdrop = (e) => { if (e && e.target === e.currentTarget) this.closePromo(); };
-  promoClick = () => { try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'bobd_promo_click' }); } catch (e) {} };
-  componentWillUnmount() {
-    this.disarmPromo();
-    try { document.removeEventListener('keydown', this._pk); } catch (e) {}
   }
 
   watchFit() {
@@ -1485,7 +1306,7 @@ class Component extends DCLogic {
     var it = this.state.items.filter(function (i) { return i.n === n; })[0];
     if (it) this.openDetail(it.id, false);
   };
-  closeDetail = () => { setHash('#deck'); this.setState({ detail: null }); if (this._pend) { this._pend = false; var s = this; setTimeout(function () { s.showPromo(); }, 700); } };
+  closeDetail = () => { setHash('#deck'); this.setState({ detail: null }); };
   onEmail = (e) => { this.setState({ email: e.target.value }); };
   onHp = (e) => { this._hp = e.target.value; };
   join = (e) => {
@@ -1597,7 +1418,6 @@ class Component extends DCLogic {
     }
 
     return {
-      showTickets: p.showTickets ?? true,
       tableBg: TABLES[p.table ?? 'navy'] || TABLES.navy,
       fan: fan, tabs: tabs, cards: cards, rows: rows,
       isCards: st.view === 'cards', isList: st.view === 'list',
@@ -1612,7 +1432,7 @@ class Component extends DCLogic {
       q: st.q, onSearch: this.onSearch,
       loading: !st.loaded, isEmpty: st.loaded && !st.error && list.length === 0,
       gridCls: 'grid' + (st.shuffling ? ' is-shuffling' : ''),
-      shuffle: this.shuffle, draw: this.draw, reset: this.reset, dealIn: this.dealIn, goMethod: this.goMethod, promoOn: !!st.promo, promoCal: !!st.promoCal, promoCalExp: st.promoCal ? 'true' : 'false', calGoogle: googleCalUrl(), toggleCal: this.toggleCal, calTrack: this.calTrack, calIcs: this.calIcs, closePromo: this.closePromo, promoBackdrop: this.promoBackdrop, promoClick: this.promoClick, toastOn: st.toast,
+      shuffle: this.shuffle, draw: this.draw, reset: this.reset, dealIn: this.dealIn, goMethod: this.goMethod, toastOn: st.toast,
       hasDetail: !!det, d: d, closeDetail: this.closeDetail,
       email: st.email, onEmail: this.onEmail, join: this.join, onHp: this.onHp, joined: st.joined, notJoined: !st.joined, joinErr: st.joinErr, hasJoinErr: !!st.joinErr, joinLabel: st.joining ? 'Signing you up…' : 'Sign me up'
     };
