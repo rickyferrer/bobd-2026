@@ -146,6 +146,12 @@ function slack(img, cw, ch, zoom) {
   const base = Math.max(cw / iw, ch / ih) * zoom;
   return [iw * base - cw, ih * base - ch, base, iw, ih];
 }
+// A winner's optional crop (winners.json `ip`, a CSS object-position such as "40% 50%") as pan values in -1..1,
+// so "Our photo" starts framed the way the main page frames it.
+function focus(w) {
+  const m = /^\s*(-?[\d.]+)%\s+(-?[\d.]+)%\s*$/.exec((w && w.ip) || '');
+  return m ? [Math.max(-1, Math.min(1, parseFloat(m[1]) / 50 - 1)), Math.max(-1, Math.min(1, parseFloat(m[2]) / 50 - 1))] : [0, 0];
+}
 function drawCover(ctx, img, cw, ch, zoom, px, py) {
   const [sx, sy, base, iw, ih] = slack(img, cw, ch, zoom);
   const x = -sx / 2 - (px * sx) / 2, y = -sy / 2 - (py * sy) / 2;
@@ -473,7 +479,7 @@ function renderList(filter) {
   if (!any) { const n = document.createElement('div'); n.className = 'none'; n.textContent = 'No match. Check the spelling, or try just the first word.'; el.list.appendChild(n); }
 }
 async function pick(w) {
-  S.cur = w; S.photo = null; S.ours = null; S.oursState = 'none'; S.zoom = 1; S.px = 0; S.py = 0; S.mode = 'text'; S.modeTouched = false; S.kind = 'still'; S.side = 'front';
+  S.cur = w; S.photo = null; S.ours = null; S.oursState = 'none'; S.zoom = 1; [S.px, S.py] = focus(w); S.mode = 'text'; S.modeTouched = false; S.kind = 'still'; S.side = 'front';
   $('input[name=mode][value=text]').checked = true; $('input[name=kind][value=still]').checked = true; $('input[name=side][value=front]').checked = true;
   el.zoom.value = 1; el.fileBtn.textContent = 'Choose a photo'; el.file.value = ''; // so the same file can be chosen again for the next winner
   el.list.querySelectorAll('.opt').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id == w.id ? 'true' : 'false'));
@@ -557,7 +563,7 @@ async function start() {
 
   document.addEventListener('change', (e) => {
     const t = e.target;
-    if (t.name === 'mode') { S.mode = t.value; S.modeTouched = true; refresh(); }
+    if (t.name === 'mode') { S.mode = t.value; S.modeTouched = true; if (t.value === 'ours') { S.zoom = 1; el.zoom.value = 1; [S.px, S.py] = focus(S.cur); } refresh(); }
     else if (t.name === 'kind') { S.kind = t.value; refresh(); }
     else if (t.name === 'side') { S.side = t.value; refresh(); }
     else if (t.name === 'size') { S.sizeId = t.value; refresh(); }

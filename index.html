@@ -502,8 +502,8 @@ Draw a card
 <div class="inner">
 <button type="button" class="{{c.frontCls}}" onClick="{{c.flip}}" tabIndex="{{c.frontTab}}" aria-label="{{c.ariaFront}}">
 <sc-if value="{{c.isArt}}" hint-placeholder-val="{{ false }}">
-<sc-if value="{{c.hasVideo}}" hint-placeholder-val="{{ false }}"><video class="art" data-bd-s="{{c.videoUrl}}" data-bd-p="{{c.img}}" aria-hidden="true" tabIndex="-1" muted loop playsinline preload="none"></video></sc-if>
-<sc-if value="{{c.noVideo}}" hint-placeholder-val="{{ true }}"><img class="art" data-bd-s="{{c.img}}" alt="{{c.alt}}" loading="lazy" decoding="async"></sc-if>
+<sc-if value="{{c.hasVideo}}" hint-placeholder-val="{{ false }}"><video class="art" style="{{c.artStyle}}" data-bd-s="{{c.videoUrl}}" data-bd-p="{{c.img}}" aria-hidden="true" tabIndex="-1" muted loop playsinline preload="none"></video></sc-if>
+<sc-if value="{{c.noVideo}}" hint-placeholder-val="{{ true }}"><img class="art" style="{{c.artStyle}}" data-bd-s="{{c.img}}" alt="{{c.alt}}" loading="lazy" decoding="async"></sc-if>
 <sc-if value="{{c.isPhoto}}" hint-placeholder-val="{{ false }}">
 <span class="frame"></span>
 <span class="idx tl"><b>B</b><img data-bd-s="{{c.pip}}" alt=""></span>
@@ -709,8 +709,8 @@ Draw a card
 <sc-if value="{{d.showCard}}" hint-placeholder-val="{{ true }}">
 <div class="{{d.bigCls}}">
 <sc-if value="{{d.isArt}}" hint-placeholder-val="{{ false }}">
-<sc-if value="{{d.hasVideo}}" hint-placeholder-val="{{ false }}"><video class="art" data-bd-s="{{d.videoUrl}}" data-bd-p="{{d.img}}" aria-hidden="true" tabIndex="-1" muted loop playsinline preload="none"></video></sc-if>
-<sc-if value="{{d.noVideo}}" hint-placeholder-val="{{ true }}"><img class="art" data-bd-s="{{d.img}}" alt="{{d.alt}}"></sc-if>
+<sc-if value="{{d.hasVideo}}" hint-placeholder-val="{{ false }}"><video class="art" style="{{d.artStyle}}" data-bd-s="{{d.videoUrl}}" data-bd-p="{{d.img}}" aria-hidden="true" tabIndex="-1" muted loop playsinline preload="none"></video></sc-if>
+<sc-if value="{{d.noVideo}}" hint-placeholder-val="{{ true }}"><img class="art" style="{{d.artStyle}}" data-bd-s="{{d.img}}" alt="{{d.alt}}"></sc-if>
 <sc-if value="{{d.isPhoto}}" hint-placeholder-val="{{ false }}">
 <span class="frame"></span>
 <span class="idx tl"><b>B</b><img data-bd-s="{{d.pip}}" alt=""></span>
@@ -1346,6 +1346,7 @@ class Component extends DCLogic {
       frontCls: 'face front ' + kind + (red ? ' is-red' : ' is-ink'),
       isArt: !!it.img, notArt: !it.img, isPhoto: !!it.img && it.it !== 'card', isPlain: !it.img,
       img: it.img || '', pip: PIP[it.s], gpip: GPIP[it.s],
+      artStyle: 'object-position:' + (it.ip || '50% 50%'), // it.ip: optional per-photo crop (CSS object-position) for photos whose subject is off-centre
       slug: it.slug, anchor: 'w-' + it.slug, href: '#w-' + it.slug,
       alt: it.nt + ', ' + it.c + ' — The Best of Big D 2026',
       cat: it.c, name: it.dn, blurb: it.b, addr: it.a, hasAddr: !!it.a,
